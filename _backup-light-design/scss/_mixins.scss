@@ -1,0 +1,41 @@
+// =========================================================
+// _mixins.scss — reusable helpers
+// =========================================================
+@use 'sass:map';
+@use 'variables' as *;
+
+// Mobile-first media query: @include mq(md) { ... }
+@mixin mq($size) {
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}
+
+// Centre children with flexbox
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Cover an area with an absolutely positioned layer
+@mixin overlay($color: rgba(0, 0, 0, 0.5)) {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: $color;
+}
+
+// Visible keyboard focus ring (accessibility)
+@mixin focus-ring {
+  outline: 3px solid $accent;
+  outline-offset: 3px;
+}
+
+// Clamp text to N lines
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -1,0 +1,56 @@
+// =========================================================
+// _variables.scss — design tokens (colours, fonts, spacing)
+// Change the palette here and the whole site updates.
+//
+// Look: dark, cinematic "night" editorial layout. The accent
+// colours come from the ESA logo (yellow, blue, red), with the
+// logo yellow doing most of the work as "lamplight".
+// =========================================================
+
+// Night palette (backgrounds)
+$night:          #0d0e12;   // page background
+$night-2:        #14161c;   // alternate sections
+$night-3:        #1c1f27;   // cards, panels
+$night-4:        #262a34;   // hovers, inputs
+
+// Text
+$bone:           #efe9dc;   // main text (warm off-white)
+$bone-dim:       #c9c2b3;   // secondary text
+$muted:          #9d988d;   // captions, labels (7:1 on $night)
+$line:           rgba(239, 233, 220, 0.14);  // hairlines
+$line-strong:    rgba(239, 233, 220, 0.3);
+
+// Brand accents (from the logo)
+$gold:           #f4b81c;   // logo yellow: buttons, highlights, italics
+$gold-deep:      #d99a00;   // button hover
+$gold-soft:      rgba(244, 184, 28, 0.12);
+$blue:           #3b8ad9;   // logo blue: small details, focus
+$red:            #e8333a;   // logo red: tiny markers only
+
+// Status
+$success:        #57c27a;
+$error:          #ff6b6b;
+$whatsapp:       #25d366;
+
+// Typography (loaded from Google Fonts in each HTML <head>)
+$font-display: 'Anton', 'Oswald', 'Arial Narrow', Impact, sans-serif;        // big all-caps headlines
+$font-serif:   'Instrument Serif', 'Cormorant Garamond', Georgia, serif;     // italic accent words
+$font-body:    'Jost', 'Segoe UI', Roboto, Arial, sans-serif;
+$font-mono:    'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace; // numbers, labels
+
+// Layout
+$container:      1280px;
+$header-height:  84px;
+$radius:         4px;
+$radius-lg:      10px;
+$shadow:         0 20px 50px rgba(0, 0, 0, 0.45);
+$ease:           cubic-bezier(0.22, 1, 0.36, 1);
+$transition:     0.35s $ease;
+
+// Mobile-first breakpoints (min-width)
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);

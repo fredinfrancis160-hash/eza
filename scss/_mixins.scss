@@ -1,0 +1,60 @@
+// =========================================================
+// _mixins.scss — reusable helpers
+// =========================================================
+@use 'sass:map';
+@use 'variables' as *;
+
+// Mobile-first media query: @include mq(md) { ... }
+@mixin mq($size) {
+  @media (min-width: map.get($breakpoints, $size)) {
+    @content;
+  }
+}
+
+// Centre children with flexbox
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Cover an area with an absolutely positioned layer
+@mixin overlay($color: rgba(0, 0, 0, 0.5)) {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: $color;
+}
+
+// Visible keyboard focus ring (accessibility)
+@mixin focus-ring {
+  outline: 2px solid $gold;
+  outline-offset: 3px;
+}
+
+// Clamp text to N lines
+@mixin line-clamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Small uppercase mono label ("01 / The ceremony")
+@mixin label {
+  font-family: $font-mono;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+// Big condensed all-caps headline
+@mixin display($min: 2.6rem, $fluid: 7vw, $max: 6.2rem) {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: clamp($min, $fluid, $max);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}

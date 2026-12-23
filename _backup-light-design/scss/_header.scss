@@ -1,0 +1,301 @@
+// =========================================================
+// _header.scss — sticky header, logo, nav, hamburger menu
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Thin top bar with phone/email (hidden on small screens)
+.topbar {
+  display: none;
+  background: $primary-dark;
+  color: $bg-alt;
+  font-size: 0.85rem;
+
+  @include mq(md) { display: block; }
+
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 38px;
+  }
+
+  a { color: $accent-light; &:hover { color: $white; } }
+
+  &__info { display: flex; gap: 1.5rem; }
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: $white; // solid: a backdrop-filter here would trap the full-screen menu inside the header
+  border-bottom: 1px solid $border;
+  transition: box-shadow $transition;
+
+  // JS adds .is-scrolled after the user scrolls a little
+  &.is-scrolled { box-shadow: $shadow; }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: $header-height;
+  }
+}
+
+// Text logo: "ESA" + small tagline
+.logo {
+  position: relative;
+  z-index: 2; // stays visible above the full-screen menu
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  line-height: 1;
+  color: $primary;
+
+  // Logo mark image (images/esa-logo.png)
+  &__img {
+    width: auto;
+    height: 46px;
+    flex-shrink: 0;
+
+    @include mq(md) { height: 52px; }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  // "ESA" in blue wide letters, matching the signboard
+  &__main {
+    font-family: $font-logo;
+    font-size: 1.55rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    color: #0080bd; // logo blue from the signboard (kept independent of site palette)
+
+    @include mq(md) { font-size: 1.75rem; }
+  }
+
+  // "EVENT MANAGEMENT" in dark navy, widely spaced
+  &__sub {
+    margin-top: 0.35rem;
+    font-family: $font-body;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: #0f2235; // signboard navy
+  }
+
+  &:hover { color: inherit; }
+}
+
+// Hamburger button (mobile only)
+.nav-toggle {
+  position: relative;
+  z-index: 2; // stays clickable above the full-screen menu
+  @include flex-center;
+  flex-direction: column;
+  gap: 5px;
+  width: 46px;
+  height: 46px;
+  background: transparent;
+  border: 0;
+
+  @include mq(xl) { display: none; }
+
+  &__bar {
+    width: 26px;
+    height: 2px;
+    background: $primary;
+    border-radius: 2px;
+    transition: transform $transition, opacity $transition;
+  }
+
+  // Animate to an X when menu is open
+  &[aria-expanded='true'] {
+    .nav-toggle__bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle__bar:nth-child(2) { opacity: 0; }
+    .nav-toggle__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+}
+
+// Main navigation: full-screen overlay on mobile/tablet, inline on desktop
+.main-nav {
+  // Full screen. z-index -1 keeps it inside the header's layer:
+  // above the header background, below the logo and close button.
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: calc(#{$header-height} + 2rem) 1.5rem 2rem;
+  background: $bg;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+
+  &.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  @include mq(xl) {
+    position: static;
+    z-index: auto;
+    display: block;
+    height: auto;
+    padding: 0;
+    background: none;
+    overflow: visible;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    text-align: center;
+
+    // Links slide up one after another when the menu opens
+    > li {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    @for $i from 1 through 8 {
+      > li:nth-child(#{$i}) { transition-delay: #{0.05 + $i * 0.05}s; }
+    }
+
+    @include mq(xl) {
+      flex-direction: row;
+      gap: 0.25rem;
+
+      > li { opacity: 1; transform: none; transition: none; }
+    }
+  }
+
+  &.is-open &__list > li {
+    opacity: 1;
+    transform: none;
+  }
+
+  &__link {
+    position: relative;
+    display: block;
+    padding: 0.4rem 1rem;
+    font-family: $font-heading;
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
+    font-weight: 600;
+    color: $primary-dark;
+    white-space: nowrap;
+
+    // Desktop: small sans-serif links
+    @include mq(xl) {
+      padding: 0.75rem 0.9rem;
+      font-family: $font-body;
+      font-size: 1rem;
+      font-weight: 500;
+      color: $text;
+      letter-spacing: 0.03em;
+    }
+
+    // Underline on hover / active page
+    &::after {
+      content: '';
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 0.2rem;
+      height: 2px;
+      background: $logo-red;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform $transition;
+
+      @include mq(xl) {
+        left: 0.9rem;
+        right: 0.9rem;
+        bottom: 0.45rem;
+      }
+    }
+
+    &:hover,
+    &[aria-current='page'] {
+      color: $accent-dark;
+
+      &::after { transform: scaleX(1); }
+
+      @include mq(xl) { color: $primary-deep; }
+    }
+  }
+
+  &__cta {
+    margin-top: 1.5rem;
+
+    @include mq(xl) { margin: 0 0 0 0.75rem; }
+
+    .btn { padding: 0.75rem 1.8rem; white-space: nowrap; }
+
+    @include mq(xl) {
+      .btn { padding: 0.65rem 1.4rem; }
+    }
+  }
+
+  // Phone / WhatsApp shown at the bottom of the full-screen menu only
+  &__contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2rem;
+    font-size: 0.95rem;
+
+    a { color: $text-muted; &:hover { color: $accent-dark; } }
+
+    @include mq(xl) { display: none; }
+  }
+}
+
+// The full-screen menu replaces the old dimmed backdrop
+.nav-backdrop { display: none; }
+
+// Inner page banner (About, Services, ...)
+.page-banner {
+  position: relative;
+  @include flex-center;
+  min-height: 340px;
+  padding: 4rem 0;
+  text-align: center;
+  color: $white;
+  background-size: cover;
+  background-position: center;
+
+  &::before { @include overlay(linear-gradient(rgba($primary-dark, 0.75), rgba($primary-dark, 0.85))); }
+
+  .container { position: relative; }
+
+  h1 { color: $white; }
+
+  &__crumbs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: $bg-alt;
+
+    a { color: $accent-light; }
+  }
+}

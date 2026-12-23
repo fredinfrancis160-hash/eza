@@ -1,0 +1,130 @@
+// =========================================================
+// _forms.scss — enquiry form
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.form-card {
+  padding: 32px 24px;
+  background: $night-3;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+
+  @include mq(md) { padding: 48px; }
+
+  h2,
+  h3 { @include display(2rem, 4vw, 3rem); }
+}
+
+.form-grid {
+  display: grid;
+  gap: 22px;
+
+  @include mq(md) { grid-template-columns: 1fr 1fr; }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  &--full {
+    @include mq(md) { grid-column: 1 / -1; }
+  }
+
+  label {
+    @include label;
+    font-size: 0.7rem;
+    color: $bone-dim;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid $line-strong;
+    border-radius: 0;
+    background: transparent;
+    color: $bone;
+    font: inherit;
+    transition: border-color $transition;
+
+    &::placeholder { color: rgba($muted, 0.8); }
+
+    &:focus {
+      outline: none;
+      border-bottom-color: $gold;
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 1px 0 0 $gold;
+    }
+  }
+
+  select {
+    appearance: none;
+    padding-right: 28px;
+    background-image: linear-gradient(45deg, transparent 50%, $gold 50%), linear-gradient(135deg, $gold 50%, transparent 50%);
+    background-position: calc(100% - 12px) 50%, calc(100% - 7px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+
+    option { background: $night-3; color: $bone; }
+  }
+
+  input[type='date'] { color-scheme: dark; }
+
+  textarea {
+    min-height: 130px;
+    resize: vertical;
+  }
+
+  &.has-error {
+    input,
+    select,
+    textarea { border-bottom-color: $error; }
+  }
+
+  &.is-valid {
+    input,
+    select,
+    textarea { border-bottom-color: $success; }
+  }
+}
+
+.req { color: $gold; }
+
+.error-msg {
+  min-height: 1em;
+  font-size: 0.85rem;
+  color: $error;
+}
+
+.form-status {
+  margin: 20px 0 0;
+  font-size: 0.97rem;
+
+  &:empty { display: none; }
+
+  &.is-error,
+  &.is-success {
+    padding: 14px 16px;
+    border-left: 2px solid;
+  }
+
+  &.is-error { color: $error; background: rgba($error, 0.08); }
+  &.is-success { color: $success; background: rgba($success, 0.08); }
+}
+
+.form-note {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  color: $muted;
+}
+
+.form-card .btn {
+  margin-top: 28px;
+}

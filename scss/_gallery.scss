@@ -1,0 +1,155 @@
+// =========================================================
+// _gallery.scss — gallery grid, filter buttons, lightbox
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.filter-btn {
+  padding: 9px 20px;
+  border: 1px solid $line-strong;
+  border-radius: 999px;
+  background: transparent;
+  color: $bone-dim;
+  @include label;
+  transition: background-color $transition, color $transition, border-color $transition;
+
+  &:hover { border-color: $gold; color: $gold; }
+
+  &.is-active {
+    background: $gold;
+    border-color: $gold;
+    color: $night;
+  }
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  list-style: none;
+
+  @include mq(md) { grid-template-columns: repeat(3, 1fr); }
+  @include mq(lg) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.gallery-item {
+  &.is-hidden { display: none; }
+
+  button {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: $night-3;
+    overflow: hidden;
+    border-radius: $radius;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(0.3) brightness(0.88);
+    transition: transform 0.8s $ease, filter $transition;
+  }
+
+  button:hover img,
+  button:focus-visible img {
+    transform: scale(1.06);
+    filter: none;
+  }
+}
+
+.gallery-item__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(transparent, rgba($night, 0.85));
+  color: $bone;
+  @include label;
+  font-size: 0.66rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity $transition, transform $transition;
+
+  svg { width: 20px; height: 20px; color: $gold; order: 2; }
+
+  button:hover &,
+  button:focus-visible & {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// ---------- Lightbox ----------
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 16px;
+  background: rgba(5, 6, 8, 0.96);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity $transition, visibility 0s linear 0.35s;
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity $transition;
+  }
+}
+
+.lightbox__figure {
+  margin: 0;
+  max-width: min(1200px, 100%);
+}
+
+.lightbox__img {
+  max-height: 80vh;
+  margin-inline: auto;
+  border-radius: $radius;
+}
+
+.lightbox__caption {
+  margin-top: 14px;
+  text-align: center;
+  @include label;
+  color: $bone-dim;
+}
+
+.lightbox__btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 1px solid $line-strong;
+  border-radius: 50%;
+  background: rgba($night, 0.6);
+  color: $bone;
+  transition: border-color $transition, color $transition;
+
+  svg { width: 24px; height: 24px; }
+
+  &:hover { border-color: $gold; color: $gold; }
+}
+
+.lightbox__close { top: 16px; right: 16px; }
+.lightbox__prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lightbox__next { right: 12px; top: 50%; transform: translateY(-50%); }

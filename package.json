@@ -1,0 +1,14 @@
+{
+  "name": "esa-event-management",
+  "version": "1.0.0",
+  "description": "Website for ESA Event Management Group, Guruvayoor - wedding management and tours & travels",
+  "private": true,
+  "scripts": {
+    "sass": "sass --watch scss:css",
+    "build:css": "sass scss:css --style=compressed --no-source-map",
+    "serve": "npx --yes serve ."
+  },
+  "devDependencies": {
+    "sass": "^1.80.0"
+  }
+}

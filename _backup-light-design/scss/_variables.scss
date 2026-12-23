@@ -1,0 +1,47 @@
+// =========================================================
+// _variables.scss — design tokens (colours, fonts, spacing)
+// Change the palette here and the whole site updates.
+// =========================================================
+
+// Brand palette: white, black & rose-tan, with a touch of wine
+// (matching the colour combination of reddotevents.in; logo keeps its own colours)
+$primary:        #111111;   // near-black: primary buttons, dark sections
+$primary-deep:   #540019;   // wine: links & small accents
+$primary-dark:   #000000;   // black: headings, footer, overlays
+$primary-light:  #333333;   // charcoal: hovers
+$accent:         #d2a98e;   // rose-tan: main accent (CTA buttons, icons, lines)
+$accent-light:   #ead7ca;   // pale tan: text on dark backgrounds, gradients
+$accent-mid:     #c09479;   // deeper tan for button gradients
+$accent-dark:    #8a5a3f;   // warm brown: tan-toned text on white (readable)
+$logo-red:       #e0262d;   // red: small details (active menu line, ornaments)
+$bg:             #ffffff;   // white page background
+$bg-alt:         #f8f8f8;   // light grey for alternate sections
+$white:          #ffffff;
+$text:           #333333;   // charcoal body text
+$text-muted:     #696969;
+$border:         #ededed;
+$success:        #2e7d32;
+$error:          #b3261e;
+$whatsapp:       #25d366;
+
+// Typography (loaded from Google Fonts in each HTML <head>)
+$font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+$font-body:    'Jost', 'Segoe UI', Roboto, Arial, sans-serif;
+$font-logo:    'Orbitron', 'Eurostile', 'Arial Black', sans-serif; // bold square letters like the signboard
+
+// Layout
+$container:      1200px;
+$header-height:  76px;
+$radius:         10px;
+$radius-lg:      18px;
+$shadow:         0 10px 30px rgba(0, 0, 0, 0.08);
+$shadow-lg:      0 20px 50px rgba(0, 0, 0, 0.16);
+$transition:     0.3s ease;
+
+// Mobile-first breakpoints (min-width)
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px
+);

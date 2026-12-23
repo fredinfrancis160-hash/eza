@@ -1,0 +1,327 @@
+// =========================================================
+// _header.scss — fixed header, "Menu" button and the
+// full-screen numbered menu overlay (same on every page)
+// =========================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1100;
+  color: $bone;
+  background: linear-gradient(to bottom, rgba($night, 0.75), rgba($night, 0));
+  transition: background-color $transition, backdrop-filter $transition;
+
+  &.is-scrolled {
+    background: rgba($night, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid $line;
+
+    .site-header__line {
+      max-height: 0;
+      opacity: 0;
+      border-color: transparent;
+    }
+  }
+
+  // While the menu is open the header gets a solid background, so the
+  // menu list scrolls *under* it instead of overlapping the logo
+  .nav-open & {
+    background: $night;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid $line;
+
+    .site-header__line {
+      max-height: 0;
+      opacity: 0;
+      border-color: transparent;
+    }
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: $header-height;
+}
+
+// ---------- Logo ----------
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: $bone;
+
+  &:hover { color: $bone; }
+}
+
+.logo__img {
+  width: 48px;
+  height: auto;
+}
+
+.logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo__main {
+  font-family: $font-display;
+  font-size: 1.75rem;
+  letter-spacing: 0.04em;
+}
+
+.logo__sub {
+  margin-top: 5px;
+  @include label;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  color: $muted;
+}
+
+// Tagline + coordinates in the middle of the header (desktop)
+.site-header__meta {
+  display: none;
+  margin: 0;
+  @include label;
+  font-size: 0.66rem;
+  line-height: 1.7;
+  color: $muted;
+  text-align: center;
+
+  span { display: block; color: $bone-dim; }
+
+  @include mq(lg) { display: block; }
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .btn {
+    display: none;
+
+    @include mq(sm) { display: inline-flex; }
+  }
+}
+
+// ---------- Menu button ----------
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 8px 0 18px;
+  border: 1px solid $line-strong;
+  border-radius: 999px;
+  background: rgba($night, 0.4);
+  color: $bone;
+  @include label;
+  transition: border-color $transition, color $transition;
+
+  &:hover {
+    border-color: $gold;
+    color: $gold;
+  }
+}
+
+.nav-toggle__icon {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: $gold;
+}
+
+.nav-toggle__bar {
+  position: absolute;
+  left: 8px;
+  width: 14px;
+  height: 2px;
+  background: $night;
+  transition: transform $transition, top $transition;
+
+  &:nth-child(1) { top: 11px; }
+  &:nth-child(2) { top: 17px; }
+
+  [aria-expanded='true'] & {
+    &:nth-child(1) { top: 14px; transform: rotate(45deg); }
+    &:nth-child(2) { top: 14px; transform: rotate(-45deg); }
+  }
+}
+
+// ---------- Info line under the header ----------
+.site-header__line {
+  max-height: 60px;
+  overflow: hidden;
+  border-top: 1px solid $line;
+  transition: max-height $transition, opacity $transition;
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 38px;
+  }
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    @include label;
+    font-size: 0.66rem;
+    color: $bone-dim;
+  }
+
+  a {
+    @include label;
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+
+}
+
+// Small blinking "live" dot
+.pulse-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $gold;
+  box-shadow: 0 0 0 0 rgba($gold, 0.6);
+  animation: pulse 2.2s infinite;
+}
+
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 9px rgba($gold, 0); }
+  100% { box-shadow: 0 0 0 0 rgba($gold, 0); }
+}
+
+// ---------- Full-screen menu overlay ----------
+.main-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  overflow-y: auto;
+  padding: ($header-height + 30px) 0 40px;
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba($gold, 0.1), transparent 55%),
+    $night;
+  visibility: hidden;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.7s $ease, opacity 0.4s ease, visibility 0s linear 0.7s;
+
+  &.is-open {
+    visibility: visible;
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 0.7s $ease, opacity 0.2s ease, visibility 0s;
+  }
+}
+
+.main-nav__inner {
+  display: grid;
+  gap: 48px;
+  align-content: start;
+
+  @include mq(lg) {
+    grid-template-columns: 1.6fr 1fr;
+    align-items: end;
+    align-content: center;
+  }
+}
+
+.main-nav__list {
+  list-style: none;
+  border-top: 1px solid $line;
+}
+
+.main-nav__link {
+  display: grid;
+  grid-template-columns: 3.2em 1fr;
+  align-items: baseline;
+  column-gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid $line;
+  color: $bone;
+
+  &:hover,
+  &[aria-current='page'] {
+    color: $gold;
+
+    .main-nav__title { transform: translateX(10px); }
+  }
+}
+
+.main-nav__num {
+  @include label;
+  color: $muted;
+}
+
+.main-nav__title {
+  font-family: $font-display;
+  font-size: clamp(2.2rem, 6.5vw, 4.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+  transition: transform $transition;
+}
+
+.main-nav__desc {
+  grid-column: 2;
+  font-size: 0.95rem;
+  color: $muted;
+}
+
+// Stagger items in when the menu opens
+.main-nav__list li {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.6s $ease;
+
+  .main-nav.is-open & {
+    opacity: 1;
+    transform: none;
+
+    @for $i from 1 through 8 {
+      &:nth-child(#{$i}) { transition-delay: 0.12s + $i * 0.05s; }
+    }
+  }
+}
+
+.main-nav__aside {
+  display: grid;
+  gap: 22px;
+  font-size: 0.95rem;
+
+  p { margin: 0; }
+
+  a:not(.btn) { color: $bone; }
+  a:not(.btn):hover { color: $gold; }
+}
+
+.main-nav__label {
+  display: block;
+  margin-bottom: 6px;
+  @include label;
+  color: $muted;
+}
+
+// Not used any more (kept so old markup doesn't break)
+.nav-backdrop { display: none; }
+
+// Small screens: keep the info line to one row
+@media (max-width: 575px) {
+  .site-header__line p a { display: none; }
+  .site-header__line p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
