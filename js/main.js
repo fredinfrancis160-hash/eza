@@ -628,8 +628,29 @@
     });
   }
 
+  /* Footer visitor count (hosted counter; counts once per browser session) */
+  function initVisitorCount() {
+    const box = document.querySelector('[data-visitors]');
+    if (!box) return;
+    const out = box.querySelector('[data-visitors-count]');
+    const base = 'https://abacus.jasoncameron.dev/';
+    const path = 'esa-guruvayoor-website/visits';
+    let counted = false;
+    try { counted = sessionStorage.getItem('esa-visit') === '1'; } catch (e) {}
+    fetch(base + (counted ? 'get/' : 'hit/') + path)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => {
+        if (typeof d.value !== 'number') return;
+        out.textContent = d.value.toLocaleString('en-IN');
+        box.hidden = false;
+        try { sessionStorage.setItem('esa-visit', '1'); } catch (e) {}
+      })
+      .catch(() => {});
+  }
+
   /* ------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', () => {
+    initVisitorCount();
     initNav();
     initTabs();
     initScrollUI();
