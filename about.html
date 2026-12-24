@@ -11,17 +11,16 @@
   <meta name="author" content="ESA Event Management Group">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0d0e12">
-  <!-- TODO: replace https://www.esaevents.example with your real domain -->
-  <link rel="canonical" href="https://www.esaevents.example/about.html">
+  <link rel="canonical" href="https://eza-three.vercel.app/about">
 
   <!-- Open Graph / social sharing -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ESA Event Management Group">
   <meta property="og:title" content="About Us | ESA Event Management Group, Guruvayoor Wedding Planners">
   <meta property="og:description" content="Meet ESA Event Management Group, Guruvayoor's trusted wedding management and travel team. Our story, mission and the people behind your celebration.">
-  <meta property="og:url" content="https://www.esaevents.example/about.html">
+  <meta property="og:url" content="https://eza-three.vercel.app/about">
   <!-- REPLACE: social share image, 1200x630, e.g. images/og-share.jpg -->
-  <meta property="og:image" content="https://www.esaevents.example/images/brand/og-share.webp">
+  <meta property="og:image" content="https://eza-three.vercel.app/images/brand/og-share.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
@@ -52,8 +51,15 @@
 
   <!-- ========== Header (fixed) ========== -->
   <header class="site-header">
+    <div class="site-header__line">
+      <div class="container">
+        <!-- REPLACE: dummy phone number -->
+        <p><span class="pulse-dot" aria-hidden="true"></span>Weddings at Guruvayoor Temple &middot; <a href="tel:+918848291207">+91 88482 91207</a></p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Antony%27s%20Church%2C%20Thiruvenkidom%2C%20Guruvayur%2C%20Kerala%20680101" target="_blank" rel="noopener">Directions &nearr;</a>
+      </div>
+    </div>
     <div class="container site-header__inner">
-      <a class="logo" href="index.html" aria-label="ESA Event Management Group, home">
+      <a class="logo" href="/" aria-label="ESA Event Management Group, home">
         <!-- Logo mark: images/brand/esa-logo.webp (resized copy of images/brand/ezalogo.webp) -->
         <img class="logo__img" src="images/brand/esa-logo.webp" alt="" width="61" height="52">
         <span class="logo__text">
@@ -62,21 +68,15 @@
         </span>
       </a>
 
-      <p class="site-header__meta"><span>Creating memories that last</span>10&deg;35&prime; N &nbsp;76&deg;02&prime; E</p>
+      <p class="site-header__meta"><span>Creating memories that last</span></p>
 
       <div class="site-header__actions">
-        <a class="btn btn--accent btn--sm" href="contact.html">Enquire</a>
+        <a class="btn btn--accent btn--sm" href="services">Services</a>
+        <a class="btn btn--accent btn--sm" href="contact">Enquire</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
           <span class="nav-toggle__label" aria-hidden="true">Menu</span>
           <span class="nav-toggle__icon" aria-hidden="true"><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span></span>
         </button>
-      </div>
-    </div>
-    <div class="site-header__line">
-      <div class="container">
-        <!-- REPLACE: dummy phone number -->
-        <p><span class="pulse-dot" aria-hidden="true"></span>Weddings at Guruvayoor Temple &middot; <a href="tel:+918848291207">+91 88482 91207</a></p>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Antony%27s%20Church%2C%20Thiruvenkidom%2C%20Guruvayur%2C%20Kerala%20680101" target="_blank" rel="noopener">Directions &nearr;</a>
       </div>
     </div>
   </header>
@@ -85,20 +85,20 @@
   <nav class="main-nav" id="main-nav" aria-label="Main navigation">
     <div class="container main-nav__inner">
       <ol class="main-nav__list">
-        <li><a class="main-nav__link" href="index.html"><span class="main-nav__num">01</span><span class="main-nav__title">Home</span><span class="main-nav__desc">Where the celebrations begin</span></a></li>
-        <li><a class="main-nav__link" href="about.html" aria-current="page"><span class="main-nav__num">02</span><span class="main-nav__title">About</span><span class="main-nav__desc">Five years of Guruvayoor weddings</span></a></li>
-        <li><a class="main-nav__link" href="services.html"><span class="main-nav__num">03</span><span class="main-nav__title">Services</span><span class="main-nav__desc">Booking, décor, sadya &amp; more</span></a></li>
-        <li><a class="main-nav__link" href="gallery.html"><span class="main-nav__num">04</span><span class="main-nav__title">Gallery</span><span class="main-nav__desc">Moments we were part of</span></a></li>
-        <li><a class="main-nav__link" href="tours.html"><span class="main-nav__num">05</span><span class="main-nav__title">Tours &amp; Travels</span><span class="main-nav__desc">Kerala, India &amp; the world</span></a></li>
-        <li><a class="main-nav__link" href="contact.html"><span class="main-nav__num">06</span><span class="main-nav__title">Contact</span><span class="main-nav__desc">Check your date with us</span></a></li>
+        <li><a class="main-nav__link" href="/"><span class="main-nav__num">01</span><span class="main-nav__title">Home</span><span class="main-nav__desc">Where the celebrations begin</span></a></li>
+        <li><a class="main-nav__link" href="about" aria-current="page"><span class="main-nav__num">02</span><span class="main-nav__title">About</span><span class="main-nav__desc">Five years of Guruvayoor weddings</span></a></li>
+        <li><a class="main-nav__link" href="services"><span class="main-nav__num">03</span><span class="main-nav__title">Services</span><span class="main-nav__desc">Booking, décor, sadya &amp; more</span></a></li>
+        <li><a class="main-nav__link" href="gallery"><span class="main-nav__num">04</span><span class="main-nav__title">Gallery</span><span class="main-nav__desc">Moments we were part of</span></a></li>
+        <li><a class="main-nav__link" href="tours"><span class="main-nav__num">05</span><span class="main-nav__title">Tours &amp; Travels</span><span class="main-nav__desc">Kerala, India &amp; the world</span></a></li>
+        <li><a class="main-nav__link" href="contact"><span class="main-nav__num">06</span><span class="main-nav__title">Contact</span><span class="main-nav__desc">Check your date with us</span></a></li>
       </ol>
       <div class="main-nav__aside">
         <!-- REPLACE: dummy phone and email -->
         <p><span class="main-nav__label">Call</span><a href="tel:+918848291207">+91 88482 91207</a></p>
-        <p><span class="main-nav__label">Write</span><a href="mailto:info@esaevents.example">info@esaevents.example</a></p>
+        <p><span class="main-nav__label">Write</span><a href="mailto:esa.guruvayoor@gmail.com">esa.guruvayoor@gmail.com</a></p>
         <p><span class="main-nav__label">Chat</span><a href="https://wa.me/918848291207?text=Hello%20ESA%2C%20I%20would%20like%20to%20enquire%20about%20a%20wedding" target="_blank" rel="noopener">WhatsApp us</a> &middot; <a href="https://www.instagram.com/esa_guruvayoor/" target="_blank" rel="noopener">@esa_guruvayoor</a></p>
         <p><span class="main-nav__label">Visit</span>Near St. Antony&rsquo;s Church, Thiruvenkidom, Guruvayur</p>
-        <p><a class="btn btn--accent" href="contact.html">Enquire now</a></p>
+        <p><a class="btn btn--accent" href="contact">Enquire now</a></p>
       </div>
     </div>
   </nav>
@@ -111,7 +111,7 @@
         <h1>About ESA</h1>
         <nav aria-label="Breadcrumb">
           <ol class="page-banner__crumbs">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page">About</li>
           </ol>
@@ -243,7 +243,7 @@
         <h2 id="cta-title">Planning a Guruvayoor Wedding?</h2>
         <p>Share your date and we will check availability, plan the details and give you a clear, all-inclusive quote. No hidden costs.</p>
         <div class="cta__actions">
-          <a class="btn btn--accent" href="contact.html">Get a Free Quote</a>
+          <a class="btn btn--accent" href="contact">Get a Free Quote</a>
           <a class="btn btn--outline" href="tel:+918848291207">Call +91 88482 91207</a>
         </div>
       </div>
@@ -256,14 +256,14 @@
       <div class="footer-top">
         <h2 class="footer-top__title">Let&rsquo;s make it<br><em>unforgettable.</em></h2>
         <div class="footer-top__actions">
-          <a class="btn btn--accent" href="contact.html">Get a free quote</a>
+          <a class="btn btn--accent" href="contact">Get a free quote</a>
           <a class="btn btn--outline" href="https://wa.me/918848291207?text=Hello%20ESA%2C%20I%20would%20like%20to%20enquire%20about%20a%20wedding" target="_blank" rel="noopener">WhatsApp us</a>
         </div>
       </div>
 
       <div class="footer-grid">
         <div>
-          <a class="logo" href="index.html" aria-label="ESA Event Management Group, home">
+          <a class="logo" href="/" aria-label="ESA Event Management Group, home">
             <img class="logo__img" src="images/brand/esa-logo.webp" alt="" width="61" height="52" loading="lazy">
             <span class="logo__text">
               <span class="logo__main">ESA</span>
@@ -279,23 +279,23 @@
         <div>
           <h3>Explore</h3>
           <ul class="footer-links">
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="services.html">Wedding Services</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="tours.html">Tour Packages</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="about">About Us</a></li>
+            <li><a href="services">Wedding Services</a></li>
+            <li><a href="gallery">Gallery</a></li>
+            <li><a href="tours">Tour Packages</a></li>
+            <li><a href="contact">Contact</a></li>
           </ul>
         </div>
 
         <div>
           <h3>Services</h3>
           <ul class="footer-links">
-            <li><a href="services.html#booking">Temple Wedding Booking</a></li>
-            <li><a href="services.html#decor">Stage Decoration</a></li>
-            <li><a href="services.html#catering">Catering</a></li>
-            <li><a href="services.html#nadaswaram">Nadaswaram</a></li>
-            <li><a href="services.html#beach">Beach View Weddings</a></li>
-            <li><a href="tours.html">Honeymoon Packages</a></li>
+            <li><a href="services#booking">Temple Wedding Booking</a></li>
+            <li><a href="services#decor">Stage Decoration</a></li>
+            <li><a href="services#catering">Catering</a></li>
+            <li><a href="services#nadaswaram">Nadaswaram</a></li>
+            <li><a href="services#beach">Beach View Weddings</a></li>
+            <li><a href="tours">Honeymoon Packages</a></li>
           </ul>
         </div>
 
@@ -305,7 +305,7 @@
           <ul class="footer-contact">
             <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Building Room No. 255, Near St. Antony&rsquo;s Church, Thiruvenkidom, Guruvayur, Thrissur, Keralam 680101</span></li>
             <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg><a href="tel:+918848291207">+91 88482 91207</a></li>
-            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:info@esaevents.example">info@esaevents.example</a></li>
+            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><a href="mailto:esa.guruvayoor@gmail.com">esa.guruvayoor@gmail.com</a></li>
             <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4.2 14.2L11 13V7h1.5v5.2l4.5 2.7-.8 1.3z"/></svg><span>Mon &ndash; Sun: 6:00 AM &ndash; 9:00 PM</span></li>
           </ul>
         </div>
@@ -316,7 +316,6 @@
       <div class="container">
         <p>&copy; <span data-year>2026</span> ESA Event Management Group, Guruvayoor</p>
         <p class="visitor-count" data-visitors hidden>Visitors: <span data-visitors-count>0</span></p>
-        <p>10&deg;35&prime; N &nbsp;76&deg;02&prime; E</p>
         <p><a href="#main">Back to the start &uarr;</a></p>
       </div>
     </div>

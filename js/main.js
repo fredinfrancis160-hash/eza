@@ -586,18 +586,38 @@
         return;
       }
 
-      /* ---------------------------------------------------
-         TODO: send the data to your backend or a form service
-         (e.g. Formspree, Netlify Forms, or a PHP mail script).
-         Example:
-           fetch('https://formspree.io/f/YOUR_ID', {
-             method: 'POST', body: new FormData(form),
-             headers: { Accept: 'application/json' }
-           });
-         --------------------------------------------------- */
+      // Send the enquiry to the business WhatsApp number (opens WhatsApp with the message ready)
+      const WA_NUMBER = '918848291207';
+      const val = (n) => (form.elements[n] ? form.elements[n].value.trim() : '');
+      const svc = form.elements.service;
+      const serviceText = svc.options[svc.selectedIndex].text;
+      const dateText = val('date')
+        ? new Date(val('date') + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
+        : '';
+      const lines = [
+        '*New enquiry from the website*',
+        '',
+        `*Name:* ${val('name')}`,
+        `*Phone:* ${val('phone')}`,
+        `*Email:* ${val('email')}`,
+        `*Service:* ${serviceText}`,
+        dateText ? `*Event / travel date:* ${dateText}` : null,
+        val('guests') ? `*Guests:* ${val('guests')}` : null,
+        '',
+        '*Message:*',
+        val('message')
+      ].filter((l) => l !== null);
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      const link = document.createElement('a');
+      link.href = waUrl;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
 
       status.className = 'form-status is-success';
-      status.textContent = 'Thank you! Your enquiry has been received. Our team will call you within 24 hours.';
+      status.textContent = 'Thank you! WhatsApp has opened with your details. Please press Send there so our team receives your enquiry.';
       form.reset();
       form.querySelectorAll('.form-group').forEach((g) => g.classList.remove('is-valid', 'has-error'));
     });
