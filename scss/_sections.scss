@@ -186,7 +186,10 @@
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    object-position: center 42%; // keeps the hands in view
     border-radius: $radius;
+
+    @include mq(md) { aspect-ratio: 21 / 9; } // shorter on tablets and up
   }
 
   figcaption {
@@ -1038,7 +1041,7 @@
 }
 
 // Initials instead of a client photo
-.testimonial__avatar {
+.testimonial__author .testimonial__avatar {
   flex: none;
   display: grid;
   place-items: center;
@@ -1049,5 +1052,161 @@
   font-family: $font-display;
   font-size: 1.2rem;
   letter-spacing: 0.04em;
+  color: $gold;
+}
+
+// ---------- "Coming soon" panel (tours page) ----------
+.coming-soon {
+  padding: clamp(32px, 6vw, 72px) clamp(20px, 5vw, 64px);
+  border: 1px solid $line-strong;
+  border-radius: $radius;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba($gold, 0.12), transparent 60%),
+    $night-3;
+
+  h3 {
+    margin: 18px 0 14px;
+    font-size: clamp(1.8rem, 4.5vw, 3.2rem);
+    line-height: 1.1;
+  }
+
+  p {
+    max-width: 56ch;
+    margin: 0;
+    color: $bone-dim;
+  }
+}
+
+.coming-soon__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  @include label;
+  color: $gold;
+}
+
+.coming-soon__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+// ---------- Trip includes: GIF + list beside the enquiry form ----------
+.trip {
+  display: grid;
+  gap: 32px;
+
+  @include mq(lg) {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px;
+    align-items: stretch;
+  }
+
+  > * { min-width: 0; }
+}
+
+.trip__info {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $night-3;
+  overflow: hidden;
+}
+
+.trip__media {
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+}
+
+.trip__list {
+  display: grid;
+  flex: 1;
+  align-content: space-evenly;
+  gap: 22px;
+  margin: 0;
+  padding: 28px 24px;
+  list-style: none;
+
+  @include mq(sm) { grid-template-columns: 1fr 1fr; }
+  @include mq(lg) { grid-template-columns: 1fr; padding-inline: 36px; }
+
+  li {
+    display: flex;
+    gap: 14px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    line-height: 1.15;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: $bone-dim;
+  }
+}
+
+.trip__icon {
+  @include flex-center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: $gold-soft;
+  color: $gold;
+
+  svg { width: 21px; height: 21px; fill: currentColor; }
+}
+
+// ---------- Review with a customer photo ----------
+.testimonial--photo {
+  @include mq(lg) {
+    display: grid;
+    grid-template-columns: 1fr 374px;
+    column-gap: 56px;
+
+    .testimonial__photo { grid-column: 2; grid-row: 1 / span 2; margin-top: 12px; }
+  }
+}
+
+.testimonial__photo {
+  display: block;
+  width: 100%;
+  max-width: 374px;
+  height: auto;
+  margin-top: 28px;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+}
+
+// ---------- Reviews: 3 lines, then "…", linked to Google ----------
+.testimonial__quote a {
+  display: block;
+  color: inherit;
+
+  p {
+    @include line-clamp(3);
+    transition: color $transition;
+  }
+
+  &:hover p { color: $gold; }
+}
+
+.testimonial__more {
+  display: inline-block;
+  margin-top: 18px;
+  @include label;
   color: $gold;
 }

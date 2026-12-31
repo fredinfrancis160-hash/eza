@@ -68,7 +68,7 @@
   gap: 32px;
 
   @include mq(lg) {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
   }
 }
@@ -92,6 +92,7 @@
 .hero__title {
   margin: 0;
   @include display(3.4rem, 12vw, 10.5rem);
+  font-size: calc(clamp(3.4rem, 12vw, 10.5rem) - 10px); // 10px smaller at every screen size
   line-height: 0.86;
   color: $bone;
 
@@ -201,6 +202,94 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+// ---------- Languages we speak ----------
+// Desktop: top right of the banner. Phones/tablets: under the buttons.
+.hero-langs {
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+  border: 1px solid $line-strong;
+  border-radius: $radius-lg;
+  background: rgba($night, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  @include mq(lg) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    width: 272px;
+  }
+}
+
+// Text on the left spans both rows; slider controls stay bottom right
+.hero__content > :first-child {
+  @include mq(lg) { grid-column: 1; grid-row: 1 / span 2; }
+}
+
+.hero__content > .hero__controls {
+  @include mq(lg) { grid-column: 2; grid-row: 2; }
+}
+
+.hero-langs__title {
+  margin: 0 0 12px;
+  @include label;
+  font-size: 0.68rem;
+  color: $bone;
+}
+
+.hero-langs__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include mq(lg) { grid-template-columns: 1fr 1fr; }
+}
+
+.hero-langs__item {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 4px;
+  border: 1px solid $line;
+  border-radius: $radius;
+  text-align: center;
+  color: $bone;
+}
+
+.hero-langs__native {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hero-langs__name {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: $bone-dim;
+}
+
+// Highlighted languages (Kannada, Telugu)
+.hero-langs__item--key {
+  grid-column: span 2;
+  padding: 12px 6px;
+  border-color: $gold;
+  background: $gold;
+  color: $night;
+
+  @include mq(lg) { grid-column: span 1; }
+
+  .hero-langs__native { font-size: 1.6rem; font-weight: 600; line-height: 1.4; }
+  .hero-langs__name { font-size: 0.88rem; font-weight: 600; color: $night; }
 }
 
 // Slider controls: "01 / 03 — caption", arrows, progress dots
@@ -379,12 +468,22 @@
   background-size: cover;
   background-position: center;
   isolation: isolate;
-  border-bottom: 1px solid $line;
 
+  // Thin separator, drawn on top of the dark overlay
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: $line;
+  }
+
+  // Don't use border-bottom here: the photo would show through it as a bright line.
+  // The overlay runs 1px past the bottom so no sliver shows on any screen.
   &::before {
     content: '';
     position: absolute;
-    inset: 0;
+    inset: 0 0 -1px;
     z-index: -1;
     background:
       radial-gradient(ellipse at 75% 20%, rgba($gold, 0.12), transparent 55%),
