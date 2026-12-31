@@ -236,11 +236,13 @@
   display: grid;
   gap: 48px;
   align-content: start;
+  // Centres the menu when there is room. When it is taller than the screen,
+  // auto margins collapse to 0, so nothing is pushed above the scroll area
+  margin-block: auto;
 
   @include mq(lg) {
     grid-template-columns: 1.6fr 1fr;
     align-items: end;
-    align-content: center;
   }
 }
 
@@ -283,6 +285,27 @@
   grid-column: 2;
   font-size: 0.95rem;
   color: $muted;
+}
+
+// Laptop screens with little height: description beside the title,
+// so all the pages fit without scrolling
+@include mq(lg) {
+  @media (max-height: 820px) {
+    .main-nav__link {
+      grid-template-columns: 3.2em auto 1fr;
+      padding: clamp(6px, 1.4vh, 14px) 0;
+    }
+
+    .main-nav__title { font-size: clamp(2rem, 7vh, 3.6rem); }
+
+    .main-nav__desc {
+      grid-column: 3;
+      justify-self: end;
+      text-align: right;
+    }
+
+    .main-nav__aside { gap: 12px; }
+  }
 }
 
 // Stagger items in when the menu opens

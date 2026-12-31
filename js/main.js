@@ -328,6 +328,7 @@
       current = (index + items.length) % items.length;
       track.style.transform = `translateX(-${current * 100}%)`;
       items.forEach((item, i) => item.setAttribute('aria-hidden', String(i !== current)));
+      items.forEach((item, i) => { item.inert = i !== current; }); // links in hidden slides can't be tabbed to
       dots.forEach((dot, i) => dot.setAttribute('aria-selected', String(i === current)));
     }
 
